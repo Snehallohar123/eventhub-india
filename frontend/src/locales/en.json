@@ -1,0 +1,8 @@
+{
+  "nav": { "search": "Find vendors", "planner": "Planner", "blog": "Blog", "faq": "FAQ", "dashboard": "My bookings", "wishlist": "Saved", "vendorDashboard": "Vendor desk", "admin": "Admin", "login": "Sign in", "register": "Create account", "logout": "Sign out" },
+  "hero": { "title": "Plan the event. Meet the people who make it happen.", "sub": "Verified decorators, caterers, photographers and venues across India. Compare, book and pay in one place.", "service": "What do you need?", "city": "Where?", "anyService": "Any service", "anyCity": "Any city", "go": "Find vendors" },
+  "home": { "eventTypes": "Start with your event", "eventTypesSub": "Pick one and the planner builds a budget and timeline for it.", "featured": "Top-rated vendors" },
+  "common": { "loading": "Loading…", "retry": "Try again", "save": "Save", "cancel": "Cancel", "verified": "Verified", "from": "From", "reviews": "reviews", "noRating": "No ratings yet", "priceOnRequest": "Price on request" },
+  "search": { "title": "Find vendors", "verifiedOnly": "Verified only", "minRating": "Minimum rating", "sort": "Sort by", "rating": "Rating", "empty": "No vendors match these filters. Try a different city or lower the rating.", "compare": "Compare", "compareNow": "Compare {{count}} vendors" },
+  "auth": { "email": "Email", "password": "Password", "fullName": "Full name", "phone": "Mobile number", "role": "I want to", "asCustomer": "Book vendors", "asVendor": "List my services" }
+}

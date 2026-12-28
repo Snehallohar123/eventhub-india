@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light: lavender-tinted paper, indigo ink. Dark: deep indigo, not black. */
+:root {
+  --paper: 247 246 251;
+  --surface: 255 255 255;
+  --ink: 27 27 58;
+  --muted: 104 104 135;
+  --line: 224 222 238;
+  --peacock: 14 124 134;
+  --marigold: 242 163 27;
+  --gulabi: 194 24 91;
+}
+.dark {
+  --paper: 18 18 42;
+  --surface: 28 28 60;
+  --ink: 238 237 250;
+  --muted: 160 158 190;
+  --line: 52 52 92;
+  --peacock: 56 189 200;
+  --marigold: 250 184 60;
+  --gulabi: 244 98 150;
+}
+
+body { @apply bg-paper text-ink font-body antialiased; }
+h1, h2, h3 { @apply font-display tracking-tight; }
+
+:focus-visible { outline: 2px solid rgb(var(--peacock)); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
