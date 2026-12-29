@@ -1,0 +1,65 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/eventhub_india
+    username: eventhub
+    password: eventhub_local_pass
+    driver-class-name: org.postgresql.Driver
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  jpa:
+    show-sql: true
+  mail:
+    # A placeholder host is required so Spring Boot's auto-configuration
+    # actually creates a JavaMailSender bean (otherwise EmailService's
+    # constructor injection fails at startup with no bean found, even
+    # though app.mail.enabled=false means nothing is ever really sent).
+    # Replace with real SMTP settings (e.g. Gmail SMTP + App Password, or
+    # Mailtrap for a fake inbox during dev) once you set app.mail.enabled=true.
+    host: localhost
+    port: 587
+    username: ""
+    password: ""
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+logging:
+  level:
+    com.eventhubindia: DEBUG
+    org.hibernate.SQL: DEBUG
+
+app:
+  jwt:
+    # DEV ONLY. This is a local placeholder secret, never used outside your machine.
+    # Before deployment (Phase 5) this MUST move to an environment variable / AWS Secrets Manager.
+    secret: "dev-only-secret-key-change-before-deploy-eventhubindia-2026-minimum-256-bits-long"
+
+  cloudinary:
+    # Fill these in from your Cloudinary dashboard (cloudinary.com -> Dashboard).
+    # Until filled in, media upload endpoints will return a clear error instead
+    # of silently failing.
+    cloud-name: ""
+    api-key: ""
+    api-secret: ""
+
+  razorpay:
+    # Fill these in with TEST MODE keys from razorpay.com -> Settings -> API Keys.
+    # Free to generate, no real money moves in test mode. Until filled in,
+    # payment endpoints return a clear error instead of silently failing.
+    key-id: ""
+    key-secret: ""
+    # From razorpay.com -> Settings -> Webhooks, when you set up the webhook URL.
+    # Used to verify incoming webhook calls are genuinely from Razorpay.
+    webhook-secret: ""
+
+  mail:
+    enabled: false
+    from: "noreply@eventhubindia.com"
+
+  sms:
+    enabled: false
