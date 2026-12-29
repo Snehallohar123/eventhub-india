@@ -20,7 +20,7 @@
     <properties>
         <!-- We compile with JDK 22 (or 21) but TARGET Java 21 bytecode.
              This keeps local dev flexible while guaranteeing prod (Java 21) compatibility. -->
-        <java.version>22</java.version>
+        <java.version>21</java.version>
         <maven.compiler.release>22</maven.compiler.release>
         <mapstruct.version>1.6.2</mapstruct.version>
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
@@ -184,8 +184,6 @@
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-compiler-plugin</artifactId>
     <configuration>
-        <fork>true</fork>
-        <executable>C:/Program Files/Java/jdk-22/bin/javac.exe</executable>
         <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>
