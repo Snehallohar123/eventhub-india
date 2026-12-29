@@ -9,6 +9,9 @@ spring:
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 5
+      minimum-idle: 0
+      idle-timeout: 60000
+      max-lifetime: 240000
   data:
     redis:
       url: ${REDIS_URL}
@@ -55,4 +58,5 @@ app:
     enabled: ${MAIL_ENABLED:false}
   sms:
     enabled: ${SMS_ENABLED:false}
+
 
