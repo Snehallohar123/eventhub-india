@@ -1,10 +1,16 @@
-# ---- build stage: compile the jar (no Maven wrapper in the project, so use a Maven image)
+﻿# ---- build stage: compile the jar (no Maven wrapper in the project, so use a Maven image)
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
+
+# Render's shared build servers get rate-limited (HTTP 429) by Maven Central, so download
+# from Google's mirror of Central instead.
+RUN mkdir -p /root/.m2 && printf '%s\n' \
+  '<settings><mirrors><mirror><id>google-central</id><mirrorOf>central</mirrorOf><url>https://maven-central.storage-download.googleapis.com/maven2/</url></mirror></mirrors></settings>' \
+  > /root/.m2/settings.xml
+
 COPY pom.xml .
-RUN mvn -B -q dependency:go-offline
 COPY src ./src
-RUN mvn -B -q -DskipTests package
+RUN mvn -B -q -DskipTests -Dmaven.wagon.http.retryHandler.count=5 package
 
 # ---- run stage: small JRE image
 FROM eclipse-temurin:21-jre
